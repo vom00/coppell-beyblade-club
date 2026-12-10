@@ -64,6 +64,12 @@ html.js [data-reveal="tag"][data-in="1"] { animation: tag-swing 1.1s var(--ease-
   from { opacity: 0; filter: blur(var(--blur-in)); transform: translate3d(0, 0.5rem, 0); }
   to { opacity: 1; filter: blur(0); transform: none; }
 }
+/* While the page comes in, its wrapper's filter and transform make it the box a fixed child is placed in,
+   so the page contents list (.page-toc) would draw in the wrong spot and then jump. Keep it hidden until then. */
+.page-in .page-toc { animation: page-in-hold 520ms steps(1, end); }
+@keyframes page-in-hold {
+  from, to { visibility: hidden; }
+}
 .route-sweep { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 95; overflow: hidden; pointer-events: none; }
 .route-sweep__pill {
   display: block;
@@ -404,7 +410,7 @@ html[data-hidden] [data-loop] *::after { animation-play-state: paused !important
 
 /* ---------- Reduced motion: nothing loops, nothing is hidden, nothing drifts ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .page-in, .route-sweep { animation: none !important; }
+  .page-in, .page-in .page-toc, .route-sweep { animation: none !important; }
   .route-sweep { display: none; }
   html.js [data-reveal] {
     opacity: 1 !important;
