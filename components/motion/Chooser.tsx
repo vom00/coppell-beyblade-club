@@ -65,49 +65,53 @@ export default function Chooser({ groups }: { groups: Group[] }) {
     return () => io.disconnect();
   }, [groups]);
 
+  // The ring sits beside the list, not in it: a <ul> may only hold <li>. The list starts at the
+  // wrapper's top left corner, so the tiles' offsets inside the list place the ring in the wrapper.
   return (
-    <ul ref={listRef} className="chooser" onPointerLeave={() => setPoint(null)}>
-      {groups.map((g, i) => (
-        <li key={g.id}>
-          <div className="tile tile--link chooser__item" onPointerEnter={() => setPoint(i)}>
-            <div className="tile__panel tile__panel--media chooser__folder" aria-hidden="true">
-              <Folder
-                color="black"
-                size="sm"
-                className="chooser__folder-art"
-                open={target === i}
-                cards={g.items.map((p) => (
-                  <span key={p.name} className="fcard">
-                    <span className="fcard__shop">
-                      <RetailerMark retailer={p.retailer} /> {p.retailer}
+    <div className="chooser-wrap">
+      <ul ref={listRef} className="chooser" onPointerLeave={() => setPoint(null)}>
+        {groups.map((g, i) => (
+          <li key={g.id}>
+            <div className="tile tile--link chooser__item" onPointerEnter={() => setPoint(i)}>
+              <div className="tile__panel tile__panel--media chooser__folder" aria-hidden="true">
+                <Folder
+                  color="black"
+                  size="sm"
+                  className="chooser__folder-art"
+                  open={target === i}
+                  cards={g.items.map((p) => (
+                    <span key={p.name} className="fcard">
+                      <span className="fcard__shop">
+                        <RetailerMark retailer={p.retailer} /> {p.retailer}
+                      </span>
+                      <span className="fcard__name">{p.name}</span>
+                      <span className="fcard__note">{p.launcher}</span>
                     </span>
-                    <span className="fcard__name">{p.name}</span>
-                    <span className="fcard__note">{p.launcher}</span>
-                  </span>
-                ))}
-              />
+                  ))}
+                />
+              </div>
+              <div className="tile__body">
+                <p className="chooser__name">{g.heading}</p>
+                <p className="chooser__text">{g.inTheBox}</p>
+              </div>
+              <div className="tile__foot">
+                <a href={`#${g.id}`} className="tile__go" onFocus={() => setPoint(i)} onBlur={() => setPoint(null)}>
+                  Jump to {g.heading.toLowerCase()}
+                </a>
+                <span className="go-arrow" aria-hidden="true">
+                  ↓
+                </span>
+              </div>
             </div>
-            <div className="tile__body">
-              <p className="chooser__name">{g.heading}</p>
-              <p className="chooser__text">{g.inTheBox}</p>
-            </div>
-            <div className="tile__foot">
-              <a href={`#${g.id}`} className="tile__go" onFocus={() => setPoint(i)} onBlur={() => setPoint(null)}>
-                Jump to {g.heading.toLowerCase()}
-              </a>
-              <span className="go-arrow" aria-hidden="true">
-                ↓
-              </span>
-            </div>
-          </div>
-        </li>
-      ))}
+          </li>
+        ))}
+      </ul>
       <i
         className="chooser__plate"
         aria-hidden="true"
         data-armed={armed ? "1" : undefined}
         style={plate ? { opacity: 1, width: plate.w, height: plate.h, transform: `translate3d(${plate.x}px, ${plate.y}px, 0)` } : undefined}
       />
-    </ul>
+    </div>
   );
 }

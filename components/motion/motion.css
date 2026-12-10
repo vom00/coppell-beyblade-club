@@ -229,6 +229,7 @@ html[data-hidden] [data-loop] *::after { animation-play-state: paused !important
 }
 
 /* ---------- Chooser: a rounded ring slides to the tile that is hovered or in view ---------- */
+.chooser-wrap { position: relative; }
 .chooser { position: relative; display: grid; gap: var(--space-3); }
 @media (min-width: 52rem) { .chooser { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .chooser > li { position: relative; z-index: 1; display: flex; }

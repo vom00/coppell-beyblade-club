@@ -111,7 +111,9 @@
 .chooser__item .tile__panel { display: flex; flex-direction: column; gap: var(--space-2); }
 .chooser__name { font-family: var(--font-display-stack); font-size: var(--step-1); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1.15; color: var(--foreground); }
 .chooser__text { font-size: 0.9375rem; color: var(--muted-foreground); }
-.chooser__folder { height: 17rem; overflow: hidden; padding: 0; }
+/* The folder art is decoration: its cards sit above the tile's stretched link (they carry a z-index), so
+   clicks pass through it to the link, and the whole tile jumps to its shelf. */
+.chooser__folder { height: 17rem; overflow: hidden; padding: 0; pointer-events: none; }
 .chooser__folder-art { align-items: flex-end; padding-bottom: var(--space-3); }
 /* Cards inside a folder. Sizes are in the folder's own 321px space; the folder scales the lot down. */
 .fcard { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px 14px; color: #111; text-align: left; }
