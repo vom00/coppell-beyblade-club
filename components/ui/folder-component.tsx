@@ -3,6 +3,7 @@
 import React, { useId, useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
 const themes = {
   black: {
@@ -97,6 +98,8 @@ const FolderComponent = ({
   const [isHovered, setIsHovered] = useState(false);
   const [isOpenSelf, setIsOpen] = useState(false);
   const isOpen = open ?? isOpenSelf;
+  // Club addition: under reduced motion the cards and flap jump to their pose with no spring.
+  const reduced = useReducedMotionSafe();
   const content = cards?.slice(0, 3);
   const slots = content ? CONTENT_SLOTS : SLOTS;
   const order = content ? (SLOT_ORDER[content.length] ?? []) : [0, 1, 2];
@@ -156,12 +159,16 @@ const FolderComponent = ({
                   style={content ? { zIndex: 3 - slot } : undefined}
                   initial={false}
                   animate={isOpen ? p.open : isHovered ? p.hover : p.rest}
-                  transition={{
-                    type: "spring",
-                    stiffness: 120,
-                    damping: 13,
-                    delay: isOpen ? p.delay[0] : isHovered ? p.delay[1] : 0,
-                  }}
+                  transition={
+                    reduced
+                      ? { duration: 0 }
+                      : {
+                          type: "spring" as const,
+                          stiffness: 120,
+                          damping: 13,
+                          delay: isOpen ? p.delay[0] : isHovered ? p.delay[1] : 0,
+                        }
+                  }
                 >
                   <Card id={slot + 1} theme={theme}>
                     {content?.[i]}
@@ -180,7 +187,7 @@ const FolderComponent = ({
               height: 241,
             }}
             animate={{ rotateX: isOpen ? -55 : isHovered ? -45 : -15 }}
-            transition={{ type: "spring", stiffness: 120, damping: 14 }}
+            transition={reduced ? { duration: 0 } : { type: "spring" as const, stiffness: 120, damping: 14 }}
           >
             <div
               className="absolute inset-0"
