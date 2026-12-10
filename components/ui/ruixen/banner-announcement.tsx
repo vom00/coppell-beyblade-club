@@ -21,14 +21,9 @@ export function BannerAnnouncement({
   onDismiss,
   className,
 }: BannerAnnouncementProps) {
-  const [mounted, setMounted] = React.useState(false);
+  // Open in the server HTML, so the notice shows before JavaScript runs (and without it) and the
+  // page does not shift when it hydrates. Only dismissing collapses it.
   const [dismissed, setDismissed] = React.useState(false);
-
-  React.useEffect(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => setMounted(true));
-    });
-  }, []);
 
   const handleDismiss = () => {
     setDismissed(true);
@@ -39,7 +34,7 @@ export function BannerAnnouncement({
     <div
       className={cn(
         "grid transition-[grid-template-rows] ease-[cubic-bezier(0.16,1,0.3,1)]",
-        mounted && !dismissed
+        !dismissed
           ? "[grid-template-rows:1fr] duration-500"
           : "[grid-template-rows:0fr] duration-300",
       )}
