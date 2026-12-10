@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useScene } from "./useScene";
 import type { SceneHandle } from "./engine";
 import type { PartCopy } from "./PartsExplode";
@@ -26,7 +26,7 @@ export default function PartsConveyor({ parts }: { parts: PartCopy[] }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<SceneHandle | null>(null);
-  const reduced = !!useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const first = parts[0]?.id ?? "blade";
   const [current, setCurrent] = useState<PartId>(first);
   const [shown, setShown] = useState<string | null>(null);

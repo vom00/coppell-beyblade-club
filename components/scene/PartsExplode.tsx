@@ -3,7 +3,8 @@ import {
   useCallback, useId, useLayoutEffect, useRef, useSyncExternalStore,
   type KeyboardEvent, type PointerEvent,
 } from "react";
-import { useScroll, useReducedMotion, useMotionValueEvent } from "motion/react";
+import { useScroll, useMotionValueEvent } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useScene } from "./useScene";
 import { explodeAt, partAnchors } from "./pose";
 import type { SceneHandle } from "./engine";
@@ -39,9 +40,9 @@ export default function PartsExplode({ parts }: { parts: PartCopy[] }) {
   const drag = useRef<{ id: number; x: number } | null>(null);
   const hintId = useId();
 
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const shortLandscape = useShortLandscape();
-  const isStatic = !!reduced || shortLandscape;
+  const isStatic = reduced || shortLandscape;
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
 
   const ready = useScene(sectionRef, frameRef, {

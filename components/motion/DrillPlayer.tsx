@@ -7,7 +7,8 @@ import { StepPlayer } from "@/components/ui/step-player";
 /**
  * The practice drill as a step player (RareUI Step Player): the three steps are listed, and the player
  * walks through them, lighting the current one. It starts when it scrolls into view and stops when it
- * leaves; under reduced motion it waits for the play button. The seek dots jump to a step.
+ * leaves; under reduced motion it waits for the play button, plays the steps once and still stops when
+ * it leaves. The seek dots jump to a step.
  */
 export default function DrillPlayer({ steps }: { steps: string[] }) {
   const reduced = useReducedMotionSafe();
@@ -17,8 +18,14 @@ export default function DrillPlayer({ steps }: { steps: string[] }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduced || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { threshold: 0.4 });
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!reduced) setPlaying(e.isIntersecting);
+        else if (!e.isIntersecting) setPlaying(false); // reduced: never start on its own, but stop offscreen
+      },
+      { threshold: 0.4 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, [reduced]);
@@ -40,7 +47,7 @@ export default function DrillPlayer({ steps }: { steps: string[] }) {
         onValueChange={setIndex}
         playing={playing}
         onPlayingChange={setPlaying}
-        loop
+        loop={!reduced}
         seekable
         size={44}
       />

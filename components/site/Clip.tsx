@@ -6,7 +6,7 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 /**
  * A short silent clip that loops on its own while it is on screen, with no controls.
  * Nothing downloads until it scrolls into view. Under reduced motion it stays on its poster and
- * gets the browser's controls instead, so nothing moves unless the visitor presses play.
+ * gets the browser's controls instead, so nothing moves unless the visitor presses play, and it plays once.
  */
 export default function Clip({ name, label }: { name: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -36,7 +36,7 @@ export default function Clip({ name, label }: { name: string; label: string }) {
       ref={ref}
       className="clip"
       muted
-      loop
+      loop={!reduced}
       playsInline
       preload="none"
       controls={reduced}

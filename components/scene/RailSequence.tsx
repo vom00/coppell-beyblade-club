@@ -1,8 +1,9 @@
 "use client";
 import { useRef, type ReactNode } from "react";
 import {
-  motion, useScroll, useTransform, useReducedMotion, useMotionValueEvent, type MotionValue,
+  motion, useScroll, useTransform, useMotionValueEvent, type MotionValue,
 } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import RailCatchStill from "./RailCatchStill";
 import { useScene } from "./useScene";
 import { CAPTION_RANGES, INTRO_OUT, OUTRO_IN, LAYER_FOCUS_P, DASH_START, dashAt } from "./pose";
@@ -30,7 +31,7 @@ const r2 = (v: number) => Math.round(v * 100) / 100;
 export default function RailSequence({ intro, outro }: { intro: ReactNode; outro: ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
 
   const ready = useScene(sectionRef, frameRef, {
