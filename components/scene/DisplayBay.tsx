@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import type { BayTop } from "@/lib/content-types";
 import { useScene } from "./useScene";
 import type { SceneHandle } from "./engine";
@@ -34,11 +34,12 @@ export default function DisplayBay({ tops }: { tops: BayTop[] }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<SceneHandle | null>(null);
-  const reduced = !!useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const first = tops[0]?.id ?? "drake-brave";
   const [current, setCurrent] = useState<string>(first);
   const [shown, setShown] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [loadFailed, setLoadFailed] = useState<string | null>(null);
   const currentRef = useRef(current);
 
   const ready = useScene(sectionRef, frameRef, {
@@ -47,7 +48,7 @@ export default function DisplayBay({ tops }: { tops: BayTop[] }) {
     canvasClass: styles.canvas,
     animate: !reduced,
     handleRef,
-    extra: () => ({ select: currentRef.current, reduced, onShown: setShown }),
+    extra: () => ({ select: currentRef.current, reduced, onShown: setShown, onLoadFail: setLoadFailed }),
     onHandle: (h) => h.select?.(currentRef.current, true),
     onFail: () => setFailed(true),
   });
@@ -56,11 +57,13 @@ export default function DisplayBay({ tops }: { tops: BayTop[] }) {
     if (id === currentRef.current) return;
     currentRef.current = id;
     setCurrent(id);
+    setLoadFailed(null);
     handleRef.current?.select?.(id, reduced);
   };
 
   const top = tops.find((t) => t.id === current) ?? tops[0];
-  const loading = ready && shown !== null && shown !== current;
+  const loadError = ready && loadFailed === current;
+  const loading = ready && shown !== null && shown !== current && !loadError;
   const poster = POSTERS[failed ? current : first] ?? POSTERS["drake-brave"];
 
   return (
@@ -74,6 +77,11 @@ export default function DisplayBay({ tops }: { tops: BayTop[] }) {
           {loading && (
             <span className={styles.status} aria-hidden="true">
               Loading 3D model
+            </span>
+          )}
+          {loadError && (
+            <span className={styles.status} data-failed="" role="status">
+              Could not load this 3D model
             </span>
           )}
         </div>

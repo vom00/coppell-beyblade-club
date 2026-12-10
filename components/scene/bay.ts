@@ -280,7 +280,14 @@ export async function createBayScene(canvas: HTMLCanvasElement, o: Options): Pro
       }
     }).catch(() => {
       loading.delete(id);
-      // the previous top stays; the HTML has already switched
+      if (o.signal?.aborted) return;
+      // the previous top stays; the HTML has already switched. Stop waiting (and the ring's pulse)
+      // and tell the page, so it can say so. Choosing the top again later retries the load.
+      if (target === id) {
+        target = current.id;
+        o.onLoadFail?.(id);
+        core.invalidate();
+      }
     });
   };
 

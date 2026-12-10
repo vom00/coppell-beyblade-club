@@ -52,6 +52,8 @@ export interface Options {
   reduced?: boolean;
   /** Conveyor and bay: called when the selected part or top has arrived and is on show. */
   onShown?: (id: string) => void;
+  /** Bay: called when the chosen top's model fails to load; the shown top stays. */
+  onLoadFail?: (id: string) => void;
   onFrame?: () => void;
   onLost?: () => void;
 }
