@@ -21,7 +21,8 @@ Installed with `npx shadcn@latest add swamimalode07/rare-ui/<name>` into `compon
 
 Changes made to installed RareUI files, all small: `folder-component` gained `cards` (real content on up to three
 cards) and `open` (opened by the tile around it), and its stock cards got a fixed size because they collapsed to nothing
-under the site's image rule; its SVG filter id is unique per folder (it was repeated on the page); `fluid-orb` gained a `base` colour prop (RareUI's white is still the
+under the site's image rule; its SVG filter id is unique per folder (it was repeated on the page); under reduced motion
+its cards and flap move to their pose at once, with no spring; `fluid-orb` gained a `base` colour prop (RareUI's white is still the
 default) and stops drawing while offscreen or in a hidden tab; the accent `#FC4C01` in `toast` and `faq` is the club red.
 Tried and removed: `bounce-sidebar` and `proximity-sidebar` (hook-sidebar fit the phone menu better). The Scroll Progress
 indicator was left out because the rail rider already shows scroll progress.
@@ -45,7 +46,9 @@ Installed with `npx shadcn@latest add "https://ruixen.com/r/<name>"` into `compo
 
 Licence: no licence file was found in the Ruixen repositories checked, so the licence is to be confirmed by the club.
 The components are restyled through tokens and class names; behaviour is unchanged except that looping motion stops
-under reduced motion, the wordmark footer is tall enough to show the whole word, and the idle badge has no dot.
+under reduced motion, the wordmark footer is tall enough to show the whole word and has no pointer cursor (it is not a
+link), the banner starts open in the server HTML (it shows without JavaScript and does not push the page down when it
+loads; only dismissing it animates), and the idle badge has no dot.
 The banner's shimmer uses a plain white tint (the site's `--foreground` is not an hsl triple) and is skipped under
 reduced motion; its `banner-shimmer` keyframes are in `app/scenes.css`. Scramble Text does not scramble under reduced
 motion, and screen readers get the plain text.

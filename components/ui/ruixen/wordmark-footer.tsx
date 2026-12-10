@@ -11,7 +11,7 @@ import { motion } from "motion/react";
  * a radial gradient spotlight tracks the pointer with lerped
  * smoothing at 60fps via direct DOM writes, zero re-renders.
  * A vertical mask handles the half-cut fade independently.
- * cursor: pointer. The light IS the interaction.
+ * Club edit: no pointer cursor, since the wordmark is not a link and clicking it does nothing.
  */
 
 /* ── Types ── */
@@ -143,7 +143,6 @@ export function WordmarkFooter({
         height: "clamp(104px, 23vw, 320px)", // club edit: tall enough for the whole word (stock: clamp(100px, 15.5vw, 215px))
         fontFamily:
           'var(--font-display-stack)',
-        cursor: "pointer",
       }}
     >
       <style dangerouslySetInnerHTML={{ __html: STYLE }} />
